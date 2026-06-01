@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="stile.css">
 </head>
 <body>
-  <!-- griglia prospettica sul fondo -->
-  <div class="griglia"></div>
+  <!-- tela dove three.js disegna il pavimento 3D -->
+  <canvas id="scena"></canvas>
 
   <!-- nome del sito in alto -->
   <h1>lapena.com</h1>
@@ -23,5 +23,16 @@
   </main>
 
   <script src="script.js"></script>
+
+  <!-- dico al browser dove trovare three.js -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+  <!-- la mia scena 3D (è un modulo perché usa import) -->
+  <script type="module" src="scena3d.js"></script>
 </body>
 </html>

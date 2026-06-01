@@ -58,23 +58,13 @@ main {
   will-change: transform;
 }
 
-/* ---------- GRIGLIA SUL FONDO ---------- */
-.griglia {
+/* ---------- TELA 3D SUL FONDO ---------- */
+#scena {
   position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%) perspective(400px) rotateX(60deg);
-  transform-origin: bottom center;
-  width: 200%;
-  height: 60vh;
-  /* linee rosa che formano una griglia */
-  background-image:
-    linear-gradient(to right,  rgba(255,79,216,0.5) 2px, transparent 2px),
-    linear-gradient(to bottom, rgba(255,79,216,0.5) 2px, transparent 2px);
-  background-size: 60px 60px;
-  z-index: 1;
-  pointer-events: none;
-  /* sfuma verso l'alto cosi' si fonde con lo sfondo */
-  mask-image: linear-gradient(to top, #000 30%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to top, #000 30%, transparent 100%);
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;             /* dietro a titolo e figura (z-index 2) */
+  pointer-events: none;   /* non blocca il mouse (serve al parallax) */
 }
