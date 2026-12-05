@@ -40,6 +40,7 @@ h1 {
 /* ---------- FOTO CENTRALE ---------- */
 main {
   z-index: 2;
+  position: relative;              /* serve per posizionare la scritta di Natale */
   display: flex;
   justify-content: center;
   perspective: 800px;              /* dà profondità alla rotazione 3D */
@@ -67,4 +68,131 @@ main {
   height: 100vh;
   z-index: 1;             /* dietro a titolo e figura (z-index 2) */
   pointer-events: none;   /* non blocca il mouse (serve al parallax) */
+}
+
+/* ---------- LUCINE NATALIZIE ---------- */
+#lucine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  z-index: 3;             /* sopra a tutto il resto */
+  pointer-events: none;   /* non blocca il mouse */
+}
+
+/* il filo verde scuro a cui sono appese */
+#lucine .filo {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+#lucine .filo path {
+  fill: none;
+  stroke: #24452c;
+  stroke-width: 2;
+}
+
+/* ogni lampadina: posizione, colore e inclinazione arrivano da lucine.js */
+.lampadina {
+  position: absolute;
+  width: 10px;
+  height: 20px;
+  margin-left: -5px;
+  transform-origin: 50% 0;               /* ruota attorno al punto in cui è appesa */
+  transform: rotate(var(--angolo));
+}
+/* portalampada */
+.lampadina::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 6px;
+  height: 5px;
+  background: #24452c;
+  border-radius: 1px;
+}
+/* vetro colorato con bagliore */
+.lampadina::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 10px;
+  height: 15px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;   /* forma a goccia */
+  background: radial-gradient(circle at 50% 35%, #fff 0%, var(--colore) 55%);
+  box-shadow:
+     0 0 6px 1px var(--colore),
+     0 0 18px 4px var(--colore);
+  animation: brilla var(--durata) var(--ritardo) infinite;
+}
+
+/* accesa per un po', poi si spegne, poi si riaccende */
+@keyframes brilla {
+  0%, 55%   { opacity: 1; }
+  62%, 88%  { opacity: 0.2; }
+  95%, 100% { opacity: 1; }
+}
+
+/* ---------- SCRITTA DI NATALE ---------- */
+.scritta-natale {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  /* centrata e un po' storta, come un'insegna appesa */
+  transform: translateX(-50%) rotate(-6deg);
+  z-index: 3;
+  font-family: "Neonderthaw", cursive;
+  font-size: clamp(3rem, 9vw, 6rem);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.scritta-natale span {
+  display: inline-block;
+}
+
+/* "Buon" al neon verde */
+.buon {
+  color: #eaffef;
+  text-shadow:
+     0 0 3px  #fff,
+     0 0 8px  #2bff6a,
+     0 0 16px #2bff6a,
+     0 0 32px #2bff6a,
+     0 0 60px #00b347;
+  animation: lampeggia-buon 4s infinite;
+}
+
+/* "Natale" al neon rosso */
+.natale {
+  color: #ffeef0;
+  text-shadow:
+     0 0 3px  #fff,
+     0 0 8px  #ff2b4a,
+     0 0 16px #ff2b4a,
+     0 0 32px #ff2b4a,
+     0 0 60px #d10027;
+  animation: lampeggia-natale 4s infinite;
+}
+
+/* Ciclo di 4 secondi: si accende "Buon", poi "Natale",
+   restano accese, poi due lampeggi insieme e tutto spento */
+@keyframes lampeggia-buon {
+  0%, 7%    { opacity: 0.15; }
+  8%, 79%   { opacity: 1; }
+  80%, 84%  { opacity: 0.15; }
+  85%, 89%  { opacity: 1; }
+  90%, 100% { opacity: 0.15; }
+}
+@keyframes lampeggia-natale {
+  0%, 24%   { opacity: 0.15; }
+  25%, 54%  { opacity: 1; }
+  55%, 57%  { opacity: 0.15; }   /* piccolo sfarfallio, come un neon vero */
+  58%, 79%  { opacity: 1; }
+  80%, 84%  { opacity: 0.15; }
+  85%, 89%  { opacity: 1; }
+  90%, 100% { opacity: 0.15; }
 }

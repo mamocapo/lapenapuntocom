@@ -7,12 +7,16 @@
   <!-- Font 80s "Monoton": tipo insegna al neon -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
+  <!-- + "Neonderthaw": corsivo a tubo di neon, per la scritta di Natale -->
+  <link href="https://fonts.googleapis.com/css2?family=Monoton&family=Neonderthaw&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="stile.css">
 </head>
 <body>
   <!-- tela dove three.js disegna il pavimento 3D -->
   <canvas id="scena"></canvas>
+
+  <!-- festone di lucine natalizie in cima alla pagina (lo disegna lucine.js) -->
+  <div id="lucine" aria-hidden="true"></div>
 
   <!-- nome del sito in alto -->
   <h1>lapena.com</h1>
@@ -20,9 +24,16 @@
   <!-- foto centrale -->
   <main>
     <img src="foto/centrale.png" alt="" class="foto-centrale">
+
+    <!-- scritta al neon natalizia, davanti alla figura: le due parole si accendono a turno -->
+    <p class="scritta-natale">
+      <span class="buon">Buon</span>
+      <span class="natale">Natale</span>
+    </p>
   </main>
 
   <script src="script.js"></script>
+  <script src="lucine.js"></script>
 
   <!-- dico al browser dove trovare three.js -->
   <script type="importmap">
