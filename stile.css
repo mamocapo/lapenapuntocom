@@ -140,12 +140,12 @@ main {
 .scritta-natale {
   position: absolute;
   left: 50%;
-  bottom: 9%;
-  /* centrata e un po' storta, come un'insegna appesa */
-  transform: translateX(-50%) rotate(-6deg);
+  top: 50%;
+  /* al centro della figura e un po' storta, come un'insegna appesa */
+  transform: translate(-50%, -50%) rotate(-6deg);
   z-index: 3;
   font-family: "Neonderthaw", cursive;
-  font-size: clamp(3rem, 9vw, 6rem);
+  font-size: clamp(3.8rem, 15vw, 11rem);
   line-height: 1;
   white-space: nowrap;
   pointer-events: none;
@@ -195,4 +195,17 @@ main {
   80%, 84%  { opacity: 0.15; }
   85%, 89%  { opacity: 1; }
   90%, 100% { opacity: 0.15; }
+}
+
+/* Su schermi stretti (telefono) le due parole vanno una sopra l'altra,
+   così la scritta può essere grande senza uscire dallo schermo */
+@media (max-width: 700px) {
+  .scritta-natale {
+    font-size: 25vw;
+    line-height: 0.95;
+    text-align: center;
+  }
+  .scritta-natale span {
+    display: block;
+  }
 }
