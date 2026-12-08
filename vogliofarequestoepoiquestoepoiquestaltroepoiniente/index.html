@@ -10,8 +10,8 @@
 <style>
 /* VOICE occasion: un ritratto celebrato come in un salone parigino, elegante e pieno di ornamento
    IDEA un pannello di lacca Art Déco del 1925: fondo giada, intarsi d'oro, un portale a gradini con un medaglione al centro
-   PICTURE il medaglione: il nome inciso tutto attorno come su una moneta, corona di raggi, al centro il ritratto (ora un ventaglio su fondo cipria)
-   COLOUR giada laccata #0e3f39, oro #c8a24a e #ecd28c, avorio #f3e9d2, cipria e corallo #f2c9b8 / #e5735c dentro il medaglione
+   PICTURE il medaglione: il nome inciso tutto attorno come su una moneta, corona di raggi, al centro il ritratto di Lucia virato giada e avorio
+   COLOUR giada laccata #0e3f39, oro #c8a24a e #ecd28c, avorio #f3e9d2, ritratto virato dalle ombre giada alle luci avorio
    TYPE Poiret One per il nome, maiuscolo; nessun altro testo
    LAYOUT computer: fontane ai lati, portale al centro con medaglione in alto e gradini sotto; telefono: solo il portale, medaglione centrato */
 :root{color-scheme:dark;--bg:#0e3f39;--ink:#f3e9d2;--oro:#c8a24a;--oro2:#ecd28c;--scuro:#0a2f2b}
@@ -85,12 +85,12 @@ body{background-color:var(--bg);background-image:repeating-conic-gradient(from 0
     </g></svg>
 
     <div class="portale">
-      <h1 class="nome" aria-label="vogliofarequestoepoiquestoepoiquest'altroepoiniente">
+      <h1 class="nome" aria-label="vogliofarequestoepoiquestoepoiquest'altroepoiniente — ritratto di Lucia">
         <svg viewBox="0 0 1000 1000" aria-hidden="true">
           <defs>
             <path id="anello" d="M80 500A420 420 0 1 1 920 500A420 420 0 1 1 80 500"/>
             <clipPath id="tondo"><circle cx="500" cy="500" r="332"/></clipPath>
-            <radialGradient id="cipria" cx="50%" cy="46%" r="60%"><stop offset="0" stop-color="#fbe8dc"/><stop offset=".62" stop-color="#f2c2b0"/><stop offset="1" stop-color="#e5735c"/></radialGradient>
+            <radialGradient id="vignetta" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#0a2f2b" stop-opacity="0"/><stop offset="1" stop-color="#0a2f2b" stop-opacity=".45"/></radialGradient>
             <radialGradient id="lacca" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#145247"/><stop offset="1" stop-color="#082a26"/></radialGradient>
           </defs>
           <circle cx="500" cy="500" r="494" fill="url(#lacca)" stroke="#c8a24a" stroke-width="4"/>
@@ -103,16 +103,8 @@ body{background-color:var(--bg);background-image:repeating-conic-gradient(from 0
           <g id="corona" stroke="#c8a24a" stroke-linecap="round"></g>
           <circle cx="500" cy="500" r="332" fill="none" stroke="#ecd28c" stroke-width="10"/>
           <g id="ritratto" clip-path="url(#tondo)">
-            <circle cx="500" cy="500" r="332" fill="url(#cipria)"/>
-            <g id="raggi" stroke="#c8a24a" stroke-width="1.6" opacity=".55"></g>
-            <g transform="translate(500 590)">
-              <path d="M-150 0A150 150 0 0 1 150 0Z" fill="#0e3f39" stroke="#c8a24a" stroke-width="4"/>
-              <path d="M-112 0A112 112 0 0 1 112 0M-70 0A70 70 0 0 1 70 0" fill="none" stroke="#c8a24a" stroke-width="2.5"/>
-              <path d="M0 0L-150 0M0 0L-139 -57M0 0L-106 -106M0 0L-57 -139M0 0L0 -150M0 0L57 -139M0 0L106 -106M0 0L139 -57M0 0L150 0" stroke="#ecd28c" stroke-width="2.5"/>
-              <circle cx="0" cy="-196" r="13" fill="#ecd28c"/><circle cx="-46" cy="-186" r="8" fill="#c8a24a"/><circle cx="46" cy="-186" r="8" fill="#c8a24a"/>
-              <rect x="-96" y="0" width="192" height="22" fill="#0e3f39" stroke="#c8a24a" stroke-width="4"/>
-              <rect x="-60" y="22" width="120" height="22" fill="#0e3f39" stroke="#c8a24a" stroke-width="4"/>
-            </g>
+            <image href="foto/lucia.webp" x="168" y="168" width="664" height="664" preserveAspectRatio="xMidYMid slice"/>
+            <circle cx="500" cy="500" r="332" fill="url(#vignetta)"/>
           </g>
           <circle cx="500" cy="500" r="327" fill="none" stroke="#5d4512" stroke-width="2" opacity=".6"/>
         </svg>
@@ -135,14 +127,6 @@ for(let i=0;i<120;i++){
 }
 corona.innerHTML=h;
 
-/* raggi di sole dentro il medaglione, dal ventaglio verso il bordo */
-const raggi=document.getElementById('raggi');
-let k='';
-for(let i=0;i<48;i++){
-  const a=i*7.5*Math.PI/180;
-  k+=`<line x1="500" y1="590" x2="${(500+520*Math.cos(a)).toFixed(1)}" y2="${(590+520*Math.sin(a)).toFixed(1)}"/>`;
-}
-raggi.innerHTML=k;
 }
 </script>
 </body>
