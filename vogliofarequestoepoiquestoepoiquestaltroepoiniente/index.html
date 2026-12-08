@@ -10,7 +10,7 @@
 <style>
 /* VOICE occasion: un ritratto celebrato come in un salone parigino, elegante e pieno di ornamento
    IDEA un pannello di lacca Art Déco del 1925: fondo giada, intarsi d'oro, un portale a gradini con un medaglione al centro
-   PICTURE il medaglione: il nome inciso tutto attorno come su una moneta, corona di raggi, al centro il ritratto di Lucia virato giada e avorio
+   PICTURE il medaglione: il nome inciso tutto attorno come su una moneta, corona di raggi, al centro il ritratto di Lucia virato giada e avorio, che entra girando velocissimo, si ferma e poi oscilla appena
    COLOUR giada laccata #0e3f39, oro #c8a24a e #ecd28c, avorio #f3e9d2, ritratto virato dalle ombre giada alle luci avorio
    TYPE Poiret One per il nome, maiuscolo; nessun altro testo
    LAYOUT computer: fontane ai lati, portale al centro con medaglione in alto e gradini sotto; telefono: solo il portale, medaglione centrato */
@@ -55,6 +55,11 @@ body{background-color:var(--bg);background-image:repeating-conic-gradient(from 0
 .nome svg{display:block;width:100%;height:100%;overflow:visible}
 .giro{transform-box:view-box;transform-origin:500px 500px;animation:gira 140s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
+.frulla,.respira{transform-box:view-box;transform-origin:500px 500px}
+.frulla{animation:frulla 4.2s both}
+@keyframes frulla{0%{transform:rotate(-2880deg);animation-timing-function:cubic-bezier(.08,.7,.22,1)}86%{transform:rotate(6deg);animation-timing-function:ease-in-out}100%{transform:rotate(0)}}
+.respira{animation:respira 9s ease-in-out 4.2s infinite}
+@keyframes respira{0%,100%{transform:rotate(0) scale(1)}30%{transform:rotate(2.5deg) scale(1.035)}70%{transform:rotate(-2deg) scale(1.02)}}
 .scritta{font:400 47px "Poiret One",Futura,"Century Gothic",sans-serif;fill:var(--oro2)}
 .gradini{margin-top:auto;width:100%}
 .gradini i{display:block;height:24px;margin:0 auto;border:1.5px solid var(--oro);border-bottom:0;background:var(--scuro)}
@@ -103,7 +108,9 @@ body{background-color:var(--bg);background-image:repeating-conic-gradient(from 0
           <g id="corona" stroke="#c8a24a" stroke-linecap="round"></g>
           <circle cx="500" cy="500" r="332" fill="none" stroke="#ecd28c" stroke-width="10"/>
           <g id="ritratto" clip-path="url(#tondo)">
-            <image href="foto/lucia.webp" x="168" y="168" width="664" height="664" preserveAspectRatio="xMidYMid slice"/>
+            <g class="frulla"><g class="respira">
+              <image href="foto/lucia.webp" x="168" y="168" width="664" height="664" preserveAspectRatio="xMidYMid slice"/>
+            </g></g>
             <circle cx="500" cy="500" r="332" fill="url(#vignetta)"/>
           </g>
           <circle cx="500" cy="500" r="327" fill="none" stroke="#5d4512" stroke-width="2" opacity=".6"/>
