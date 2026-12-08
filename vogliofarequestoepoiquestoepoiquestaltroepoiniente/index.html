@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vogliofarequestoepoiquestoepoiquest'altroepoiniente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: un ritratto celebrato come in un salone parigino, elegante e pieno di ornamento
+   IDEA un pannello di lacca Art Déco del 1925: fondo giada, intarsi d'oro, un portale a gradini con un medaglione al centro
+   PICTURE il medaglione: il nome inciso tutto attorno come su una moneta, corona di raggi, al centro il ritratto (ora un ventaglio su fondo cipria)
+   COLOUR giada laccata #0e3f39, oro #c8a24a e #ecd28c, avorio #f3e9d2, cipria e corallo #f2c9b8 / #e5735c dentro il medaglione
+   TYPE Poiret One per il nome, maiuscolo; nessun altro testo
+   LAYOUT computer: fontane ai lati, portale al centro con medaglione in alto e gradini sotto; telefono: solo il portale, medaglione centrato */
+:root{color-scheme:dark;--bg:#0e3f39;--ink:#f3e9d2;--oro:#c8a24a;--oro2:#ecd28c;--scuro:#0a2f2b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:repeating-conic-gradient(from 0deg at 50% 46%,rgba(200,162,74,.06) 0 .5deg,transparent .5deg 5deg),radial-gradient(circle at 50% 46%,#18594f 0,#0e3f39 48%,#072522 100%);color:var(--ink);font:16px/1.5 "Poiret One",Futura,"Century Gothic",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.pagina{position:relative;min-height:100svh;display:grid;place-items:center;padding:56px 18px}
+.cornice{position:absolute;inset:14px;border:2px solid var(--oro);pointer-events:none}
+.cornice::before{content:"";position:absolute;inset:7px;border:1px solid rgba(200,162,74,.55)}
+.fregio{position:absolute;left:24px;right:24px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M0 12L6 2L12 12L18 2L24 12' fill='none' stroke='%23c8a24a' stroke-width='1.6'/%3E%3C/svg%3E") center/24px 14px repeat-x}
+.fregio.su{top:30px}
+.fregio.giu{bottom:30px;transform:scaleY(-1)}
+.ventaglio{position:absolute;width:clamp(70px,11vmin,130px);height:auto}
+.ventaglio.a{left:22px;top:22px}
+.ventaglio.b{right:22px;top:22px;transform:scaleX(-1)}
+.ventaglio.c{left:22px;bottom:22px;transform:scaleY(-1)}
+.ventaglio.d{right:22px;bottom:22px;transform:scale(-1,-1)}
+</style>
+<div class="pagina">
+  <div class="cornice" aria-hidden="true"></div>
+  <div class="fregio su" aria-hidden="true"></div>
+  <div class="fregio giu" aria-hidden="true"></div>
+  <svg class="ventaglio a" viewBox="0 0 110 110" aria-hidden="true"><g id="vent" fill="none" stroke="#c8a24a" stroke-width="1.6"><path d="M0 40A40 40 0 0 1 40 0M0 70A70 70 0 0 1 70 0M0 100A100 100 0 0 1 100 0"/><line x1="0" y1="0" x2="100" y2="0"/><line x1="0" y1="0" x2="96.6" y2="25.9"/><line x1="0" y1="0" x2="86.6" y2="50"/><line x1="0" y1="0" x2="70.7" y2="70.7"/><line x1="0" y1="0" x2="50" y2="86.6"/><line x1="0" y1="0" x2="25.9" y2="96.6"/><line x1="0" y1="0" x2="0" y2="100"/></g></svg>
+  <svg class="ventaglio b" viewBox="0 0 110 110" aria-hidden="true"><use href="#vent"/></svg>
+  <svg class="ventaglio c" viewBox="0 0 110 110" aria-hidden="true"><use href="#vent"/></svg>
+  <svg class="ventaglio d" viewBox="0 0 110 110" aria-hidden="true"><use href="#vent"/></svg>
+
+<style>
+.scena{--m:min(600px,66svh,84vw);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;width:100%;max-width:1240px}
+.fontana{justify-self:center;width:min(190px,100%);height:auto;margin-bottom:0}
+.fontana.dx{transform:scaleX(-1)}
+.portale{position:relative;width:calc(var(--m) + 60px);height:calc(var(--m) + 150px);display:flex;flex-direction:column;align-items:center;padding-top:30px;border:2px solid var(--oro);border-bottom:0;border-radius:calc(var(--m)/2 + 30px) calc(var(--m)/2 + 30px) 0 0;background:repeating-conic-gradient(from 0deg at 50% calc(30px + var(--m)/2),rgba(236,210,140,.08) 0 .8deg,transparent .8deg 6deg),linear-gradient(#0b3430,#0d3d37)}
+.portale::before{content:"";position:absolute;inset:9px 9px 0;border:1px solid rgba(200,162,74,.55);border-bottom:0;border-radius:calc(var(--m)/2 + 21px) calc(var(--m)/2 + 21px) 0 0;pointer-events:none}
+.nome{margin:0;width:var(--m);height:var(--m);font-weight:400}
+.nome svg{display:block;width:100%;height:100%;overflow:visible}
+.giro{transform-box:view-box;transform-origin:500px 500px;animation:gira 140s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.scritta{font:400 47px "Poiret One",Futura,"Century Gothic",sans-serif;fill:var(--oro2)}
+.gradini{margin-top:auto;width:100%}
+.gradini i{display:block;height:24px;margin:0 auto;border:1.5px solid var(--oro);border-bottom:0;background:var(--scuro)}
+.gradini i:nth-child(1){width:42%}
+.gradini i:nth-child(2){width:68%}
+.gradini i:nth-child(3){width:calc(100% + 40px);margin-inline:-20px;border-bottom:1.5px solid var(--oro)}
+@media (max-width:900px){.scena{grid-template-columns:minmax(0,1fr)}.fontana{display:none}.portale{justify-self:center}}
+@media (max-width:600px){.scena{--m:calc(100vw - 84px)}.portale{width:calc(var(--m) + 40px);padding-top:20px;height:calc(100svh - 132px);min-height:calc(var(--m) + 170px);border-radius:calc(var(--m)/2 + 20px) calc(var(--m)/2 + 20px) 0 0}.portale::before{border-radius:calc(var(--m)/2 + 11px) calc(var(--m)/2 + 11px) 0 0}.nome{margin-block:auto}.gradini{margin-top:0}.portale{background:repeating-conic-gradient(from 0deg at 50% calc(50% - 26px),rgba(236,210,140,.08) 0 .8deg,transparent .8deg 6deg),linear-gradient(#0b3430,#0d3d37)}.gradini i:nth-child(3){width:calc(100% + 16px);margin-inline:-8px}}
+</style>
+  <main class="scena">
+    <svg class="fontana sx" viewBox="0 0 200 540" aria-hidden="true"><g id="fontana">
+      <g fill="none" stroke="#c8a24a" stroke-width="2" stroke-linecap="round">
+        <path d="M100 286V70"/>
+        <path d="M100 74C70 74 50 130 44 282M100 74C130 74 150 130 156 282"/>
+        <path d="M100 92C80 92 66 150 64 282M100 92C120 92 134 150 136 282"/>
+        <path d="M100 112C90 112 84 170 84 282M100 112C110 112 116 170 116 282"/>
+        <path d="M100 70L82 40M100 70L100 30M100 70L118 40M100 70L70 56M100 70L130 56"/>
+      </g>
+      <g fill="#ecd28c"><circle cx="44" cy="296" r="3"/><circle cx="156" cy="296" r="3"/><circle cx="64" cy="300" r="2.4"/><circle cx="136" cy="300" r="2.4"/><circle cx="100" cy="24" r="3.4"/></g>
+      <g fill="#0a2f2b" stroke="#c8a24a" stroke-width="2">
+        <path d="M26 286H174L156 318H44Z"/>
+        <rect x="88" y="318" width="24" height="132"/>
+        <rect x="62" y="450" width="76" height="22"/>
+        <rect x="40" y="472" width="120" height="22"/>
+        <rect x="16" y="494" width="168" height="24"/>
+      </g>
+      <path d="M88 350H112M88 384H112M88 418H112" fill="none" stroke="#c8a24a" stroke-width="2"/>
+    </g></svg>
+
+    <div class="portale">
+      <h1 class="nome" aria-label="vogliofarequestoepoiquestoepoiquest'altroepoiniente">
+        <svg viewBox="0 0 1000 1000" aria-hidden="true">
+          <defs>
+            <path id="anello" d="M80 500A420 420 0 1 1 920 500A420 420 0 1 1 80 500"/>
+            <clipPath id="tondo"><circle cx="500" cy="500" r="332"/></clipPath>
+            <radialGradient id="cipria" cx="50%" cy="46%" r="60%"><stop offset="0" stop-color="#fbe8dc"/><stop offset=".62" stop-color="#f2c2b0"/><stop offset="1" stop-color="#e5735c"/></radialGradient>
+            <radialGradient id="lacca" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#145247"/><stop offset="1" stop-color="#082a26"/></radialGradient>
+          </defs>
+          <circle cx="500" cy="500" r="494" fill="url(#lacca)" stroke="#c8a24a" stroke-width="4"/>
+          <circle cx="500" cy="500" r="478" fill="none" stroke="#c8a24a" stroke-width="1.5"/>
+          <g class="giro">
+            <text class="scritta"><textPath href="#anello" textLength="2569" lengthAdjust="spacing">VOGLIOFAREQUESTOEPOIQUESTOEPOIQUEST'ALTROEPOINIENTE</textPath></text>
+            <rect x="58" y="529" width="15" height="15" fill="#ecd28c" transform="rotate(45 65.5 536.5)"/>
+          </g>
+          <circle cx="500" cy="500" r="400" fill="#0c3934" stroke="#c8a24a" stroke-width="2.5"/>
+          <g id="corona" stroke="#c8a24a" stroke-linecap="round"></g>
+          <circle cx="500" cy="500" r="332" fill="none" stroke="#ecd28c" stroke-width="10"/>
+          <g id="ritratto" clip-path="url(#tondo)">
+            <circle cx="500" cy="500" r="332" fill="url(#cipria)"/>
+            <g id="raggi" stroke="#c8a24a" stroke-width="1.6" opacity=".55"></g>
+            <g transform="translate(500 590)">
+              <path d="M-150 0A150 150 0 0 1 150 0Z" fill="#0e3f39" stroke="#c8a24a" stroke-width="4"/>
+              <path d="M-112 0A112 112 0 0 1 112 0M-70 0A70 70 0 0 1 70 0" fill="none" stroke="#c8a24a" stroke-width="2.5"/>
+              <path d="M0 0L-150 0M0 0L-139 -57M0 0L-106 -106M0 0L-57 -139M0 0L0 -150M0 0L57 -139M0 0L106 -106M0 0L139 -57M0 0L150 0" stroke="#ecd28c" stroke-width="2.5"/>
+              <circle cx="0" cy="-196" r="13" fill="#ecd28c"/><circle cx="-46" cy="-186" r="8" fill="#c8a24a"/><circle cx="46" cy="-186" r="8" fill="#c8a24a"/>
+              <rect x="-96" y="0" width="192" height="22" fill="#0e3f39" stroke="#c8a24a" stroke-width="4"/>
+              <rect x="-60" y="22" width="120" height="22" fill="#0e3f39" stroke="#c8a24a" stroke-width="4"/>
+            </g>
+          </g>
+          <circle cx="500" cy="500" r="327" fill="none" stroke="#5d4512" stroke-width="2" opacity=".6"/>
+        </svg>
+      </h1>
+      <div class="gradini" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+
+    <svg class="fontana dx" viewBox="0 0 200 540" aria-hidden="true"><use href="#fontana"/></svg>
+  </main>
+</div>
+
+<script>
+{
+/* corona di raggi dorati tra il nome e il ritratto */
+const corona=document.getElementById('corona');
+let h='';
+for(let i=0;i<120;i++){
+  const a=i*3*Math.PI/180, lungo=i%2===0, r1=lungo?344:360, r2=392;
+  h+=`<line x1="${(500+r1*Math.cos(a)).toFixed(1)}" y1="${(500+r1*Math.sin(a)).toFixed(1)}" x2="${(500+r2*Math.cos(a)).toFixed(1)}" y2="${(500+r2*Math.sin(a)).toFixed(1)}" stroke-width="${lungo?3:1.6}"/>`;
+}
+corona.innerHTML=h;
+
+/* raggi di sole dentro il medaglione, dal ventaglio verso il bordo */
+const raggi=document.getElementById('raggi');
+let k='';
+for(let i=0;i<48;i++){
+  const a=i*7.5*Math.PI/180;
+  k+=`<line x1="500" y1="590" x2="${(500+520*Math.cos(a)).toFixed(1)}" y2="${(590+520*Math.sin(a)).toFixed(1)}"/>`;
+}
+raggi.innerHTML=k;
+}
+</script>
+</body>
+</html>
